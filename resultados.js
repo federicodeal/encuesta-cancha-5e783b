@@ -48,7 +48,7 @@
    }));
    distribution('levels',d.nivel,levels,d.total);
    distribution('surfaces',d.superficie,['Polvo de ladrillo','Cemento o rápida','Césped sintético','Otra'],d.total);
-   distribution('switching',d.cambiaria,['Sí','Tal vez','No'],d.total);
+   distribution('switching',d.gusto,['Sí','Más o menos','No'],d.total);
    const by=[];
    for(const level of levels){
      const g=d.por_nivel[level];
@@ -141,7 +141,7 @@
    if(!current)return;
    const cols=[
      ['id','ID'],['created_at','Fecha'],['nombre','Nombre'],['nivel','Nivel de juego'],
-     ['superficie','Superficie habitual'],...questions,['cambiaria','¿Cambiarías a esta cancha?'],['comentario','Comentario'],['nota_10','Nota de la cancha (1 a 10)']
+     ['superficie','Superficie habitual'],...questions,['gusto','¿Te gustó jugar en esta cancha?'],['comentario','Comentario'],['nota_10','Nota de la cancha (1 a 10)']
    ];
    const rows=[cols.map(c=>c[1]),...current.respuestas.map(r=>cols.map(c=>r[c[0]]))];
    const csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');

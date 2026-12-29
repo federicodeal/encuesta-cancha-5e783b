@@ -2,7 +2,7 @@
   const $ = id => document.getElementById(id);
   const form = $('survey'), submit = $('submit'), error = $('error');
   const storageKey = 'encuesta_cancha_respondida_v1';
-  const required = ['nivel','superficie','pique','velocidad','agarre','comodidad','polvo','lineas','cambiaria','nota_10'];
+  const required = ['nivel','superficie','pique','velocidad','agarre','comodidad','polvo','lineas','gusto','nota_10'];
   let sending = false, sent = false, pendingId = null, lastPayload = null, uncertain = false;
 
   function saved(){ try { return localStorage.getItem(storageKey) === '1'; } catch { return false; } }
@@ -53,10 +53,10 @@
     const values={
       nombre:String(data.get('nombre')||'').trim()||null,
       nivel:data.get('nivel'), superficie:data.get('superficie'),
-      cambiaria:data.get('cambiaria'),
+      gusto:data.get('gusto'),
       comentario:String(data.get('comentario')||'').trim()||null
     };
-    for(const n of required){ if(!['nivel','superficie','cambiaria'].includes(n)) values[n]=Number(data.get(n)); }
+    for(const n of required){ if(!['nivel','superficie','gusto'].includes(n)) values[n]=Number(data.get(n)); }
     if(!pendingId) pendingId=uuid();
     const payload={id:pendingId,...values};
     sending=true; submit.disabled=true; submit.textContent='Enviando…'; lock(true);
