@@ -76,3 +76,17 @@ footer{text-align:center;color:#657069;font-size:13px;margin-top:20px}
 input[type=password]{width:100%;padding:13px 14px;border:1.5px solid #c9d0c7;border-radius:11px;font:inherit;font-size:16px;color:inherit;background:#fff}
 input[type=password]:focus{outline:3px solid #b6d8c5;outline-offset:1px}
 .login-button{width:100%;margin-top:14px}
+
+.final-score{clear:both;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.score-row{display:contents}
+.final-score .option span{min-height:60px;padding:5px 0;font-size:22px;font-weight:700}
+.final-results{border:2px solid #3c7860}
+.final-results h2{margin:0;text-align:center}
+.nota-average{text-align:center;color:#214d3d;margin-top:12px;line-height:1}
+.nota-average span{font-size:64px;font-weight:800;letter-spacing:-2px}
+.nota-average small{font-size:25px;font-weight:600}
+.final-results>p{text-align:center;margin:6px 0 22px}
+.final-results #nota-votes .metric{margin:11px 0}
+@media(min-width:900px){
+ .final-score{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+}

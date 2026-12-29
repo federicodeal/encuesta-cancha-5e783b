@@ -9,9 +9,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://hvueinkatzizamkesjyw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#214d3d">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script src="config.js" defer></script>
-<script src="resultados.js?v=2" defer></script>
+<script src="resultados.js?v=3" defer></script>
 </head>
 <body>
 <header><div class="inner wide"><p class="eyebrow">Acceso privado</p><h1>Resultados de la encuesta</h1><p>Cancha de tenis de césped sintético con relleno de arena y polvo de ladrillo.</p></div></header>
@@ -29,6 +29,12 @@
 <div class="actions"><button class="secondary" id="logout" type="button">Salir</button><button class="secondary" id="refresh" type="button">Actualizar</button><button class="primary" id="csv" type="button">Descargar CSV</button></div>
 </section>
 <p id="updated" class="section-note muted"></p>
+<section class="card final-results" aria-labelledby="nota-title">
+<h2 id="nota-title">Nota de la cancha (1 a 10)</h2>
+<div class="nota-average"><span id="nota-average">—</span><small> / 10</small></div>
+<p class="muted">Promedio de las respuestas</p>
+<div id="nota-votes"></div>
+</section>
 <h2>Promedios por pregunta</h2>
 <section class="card" id="averages"></section>
 <p class="section-note muted">Escala de 1 a 5. En todas las preguntas, 5 es la mejor evaluación; en polvo o arena, 5 significa nada de polvo / muy limpio.</p>

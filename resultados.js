@@ -3,10 +3,9 @@
  const questions=[
   ['pique','Pique de la pelota'],['velocidad','Velocidad de la cancha'],
   ['agarre','Agarre y deslizamiento'],['comodidad','Comodidad para rodillas y articulaciones'],
-  ['polvo','Polvo o arena que se levanta o ensucia'],['lineas','Visibilidad de las líneas'],
-  ['general','Evaluación general']
+  ['polvo','Polvo o arena que se levanta o ensucia'],['lineas','Visibilidad de las líneas']
  ];
- const short={pique:'Pique',velocidad:'Velocidad',agarre:'Agarre y deslizamiento',comodidad:'Comodidad',polvo:'Polvo o arena',lineas:'Líneas',general:'General'};
+ const short={pique:'Pique',velocidad:'Velocidad',agarre:'Agarre y deslizamiento',comodidad:'Comodidad',polvo:'Polvo o arena',lineas:'Líneas',nota_10:'Nota (1 a 10)'};
  const levels=['Principiante','Intermedio','Avanzado','Profesor','Competidor'];
  let current=null, requestNumber=0;
  function el(tag,cls,text){
@@ -39,6 +38,11 @@
  function render(d){
    current=d;
    $('total').textContent=String(d.total);
+   const nota=d.nota_10||{promedio:null,votos:{}};
+   $('nota-average').textContent=nota.promedio===null||nota.promedio===undefined?'—':fmt(nota.promedio);
+   const counts=Array.from({length:10},(_,i)=>Number(nota.votos[String(i+1)]||0));
+   const maxCount=Math.max(0,...counts);
+   $('nota-votes').replaceChildren(...counts.map((n,i)=>bar(String(i+1),n+(n===1?' voto':' votos'),maxCount?n/maxCount*100:0)));
    $('averages').replaceChildren(...questions.map(([k,label])=>{
      const v=d.promedios[k];return bar(label,v===null?'—':fmt(v)+' / 5',v===null?0:Number(v)/5*100);
    }));
@@ -53,7 +57,7 @@
      box.append(el('h3','',level+' · '+count+(count===1?' respuesta':' respuestas')));
      if(g){
        const dl=el('dl','mini');
-       for(const [k] of questions){const item=el('div');item.append(el('dt','',short[k]),el('dd','',fmt(g[k])));dl.append(item);}
+       for(const [k] of [...questions,['nota_10','Nota de la cancha (1 a 10)']]){const item=el('div');item.append(el('dt','',short[k]),el('dd','',fmt(g[k])));dl.append(item);}
        box.append(dl);
      }
      by.push(box);
@@ -75,7 +79,7 @@
  function remember(key){try{if(key)sessionStorage.setItem(sessionKey,key);else sessionStorage.removeItem(sessionKey);}catch{}}
  function clearResults(){
    current=null;$('content').hidden=true;
-   for(const id of ['averages','levels','surfaces','switching','bylevel','comments']) $(id).replaceChildren();
+   for(const id of ['nota-votes','averages','levels','surfaces','switching','bylevel','comments']) $(id).replaceChildren();
  }
  function showLogin(message){
    clearResults();$('login').hidden=false;$('login-button').disabled=false;
@@ -137,7 +141,7 @@
    if(!current)return;
    const cols=[
      ['id','ID'],['created_at','Fecha'],['nombre','Nombre'],['nivel','Nivel de juego'],
-     ['superficie','Superficie habitual'],...questions,['cambiaria','¿Cambiarías a esta cancha?'],['comentario','Comentario']
+     ['superficie','Superficie habitual'],...questions,['cambiaria','¿Cambiarías a esta cancha?'],['comentario','Comentario'],['nota_10','Nota de la cancha (1 a 10)']
    ];
    const rows=[cols.map(c=>c[1]),...current.respuestas.map(r=>cols.map(c=>r[c[0]]))];
    const csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');

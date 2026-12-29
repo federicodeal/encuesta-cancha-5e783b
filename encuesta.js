@@ -2,7 +2,7 @@
   const $ = id => document.getElementById(id);
   const form = $('survey'), submit = $('submit'), error = $('error');
   const storageKey = 'encuesta_cancha_respondida_v1';
-  const required = ['nivel','superficie','pique','velocidad','agarre','comodidad','polvo','lineas','general','cambiaria'];
+  const required = ['nivel','superficie','pique','velocidad','agarre','comodidad','polvo','lineas','cambiaria','nota_10'];
   let sending = false, sent = false, pendingId = null, lastPayload = null, uncertain = false;
 
   function saved(){ try { return localStorage.getItem(storageKey) === '1'; } catch { return false; } }
