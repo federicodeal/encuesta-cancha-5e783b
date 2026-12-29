@@ -9,18 +9,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://hvueinkatzizamkesjyw.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#214d3d">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="config.js" defer></script>
-<script src="resultados.js" defer></script>
+<script src="resultados.js?v=2" defer></script>
 </head>
 <body>
 <header><div class="inner wide"><p class="eyebrow">Acceso privado</p><h1>Resultados de la encuesta</h1><p>Cancha de tenis de césped sintético con relleno de arena y polvo de ladrillo.</p></div></header>
 <main class="wide">
+<form id="login" class="card" hidden>
+<label class="field" for="password">Contraseña</label>
+<input type="password" id="password" name="password" autocomplete="current-password" required maxlength="200">
+<p id="login-error" class="error" role="alert" hidden></p>
+<button class="primary login-button" id="login-button" type="submit">Ver resultados</button>
+</form>
 <p id="status" class="card" role="status">Cargando resultados…</p>
 <div id="content" hidden>
 <section class="card summary">
 <div><p class="total" id="total">0</p><p class="muted">Respuestas recibidas</p></div>
-<div class="actions"><button class="secondary" id="refresh" type="button">Actualizar</button><button class="primary" id="csv" type="button">Descargar CSV</button></div>
+<div class="actions"><button class="secondary" id="logout" type="button">Salir</button><button class="secondary" id="refresh" type="button">Actualizar</button><button class="primary" id="csv" type="button">Descargar CSV</button></div>
 </section>
 <p id="updated" class="section-note muted"></p>
 <h2>Promedios por pregunta</h2>

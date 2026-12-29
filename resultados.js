@@ -69,14 +69,29 @@
    $('updated').textContent='Actualizado: '+date(new Date().toISOString());
    $('content').hidden=false;$('status').hidden=true;
  }
- async function load(){
+ const sessionKey='encuesta_cancha_resultados_sesion_v1';
+ let activeKey=null;
+ function storedKey(){try{return sessionStorage.getItem(sessionKey);}catch{return null;}}
+ function remember(key){try{if(key)sessionStorage.setItem(sessionKey,key);else sessionStorage.removeItem(sessionKey);}catch{}}
+ function clearResults(){
+   current=null;$('content').hidden=true;
+   for(const id of ['averages','levels','surfaces','switching','bylevel','comments']) $(id).replaceChildren();
+ }
+ function showLogin(message){
+   clearResults();$('login').hidden=false;$('login-button').disabled=false;
+   $('login-error').textContent=message||'';
+   $('login-error').hidden=!message;
+   $('status').hidden=true;
+ }
+ async function load(typed){
    const n=++requestNumber;
-   const key=new URLSearchParams(location.hash.slice(1)).get('k');
-   if(!key){
-     current=null;$('content').hidden=true;
-     status('Para ver los resultados necesitás abrir el enlace privado completo.',true);return;
-   }
-   $('refresh').disabled=true;
+   const params=new URLSearchParams(location.hash.slice(1));
+   const hashKey=params.get('k');
+   const key=typeof typed==='string'?typed:(hashKey||activeKey||storedKey());
+   if(!key){activeKey=null;showLogin('');return;}
+   $('refresh').disabled=true;$('login-button').disabled=true;
+   $('login-error').hidden=true;
+   status('Cargando resultados…');
    const controller=new AbortController();
    const timer=setTimeout(()=>controller.abort(),20000);
    try{
@@ -87,18 +102,29 @@
      if(n!==requestNumber)return;
      if(!response.ok){
        if([400,401,403].includes(response.status)){
-         current=null;$('content').hidden=true;
-         status('No se pudo acceder. Revisá que estés usando el enlace privado completo.',true);return;
+         activeKey=null;remember(null);
+         if(params.has('k'))history.replaceState(null,'',location.pathname+location.search);
+         showLogin('Contraseña incorrecta');
+         $('password').value='';
+         return;
        }
        throw new Error('request failed');
      }
      const data=await response.json();
-     if(n===requestNumber)render(data);
+     if(n===requestNumber){
+       activeKey=key;remember(key);
+       if(typeof typed==='string' && params.has('k'))history.replaceState(null,'',location.pathname+location.search);
+       $('login').hidden=true;$('password').value='';
+       render(data);
+     }
    }catch{
-     if(n===requestNumber)status(current?'No se pudieron actualizar los resultados. Probá de nuevo.':'No se pudieron cargar los resultados. Revisá tu conexión y recargá la página.',true);
+     if(n===requestNumber){
+       status(current?'No se pudieron actualizar los resultados. Probá de nuevo.':'No se pudieron cargar los resultados. Revisá tu conexión y probá de nuevo.',true);
+       if(!current)$('login').hidden=false;
+     }
    }finally{
      clearTimeout(timer);
-     if(n===requestNumber)$('refresh').disabled=false;
+     if(n===requestNumber){$('refresh').disabled=false;$('login-button').disabled=false;}
    }
  }
  function csvCell(value){
@@ -120,9 +146,20 @@
    a.href=url;a.download='respuestas-encuesta-cancha.csv';
    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
- $('refresh').addEventListener('click',load);
+ $('login').addEventListener('submit',e=>{
+   e.preventDefault();
+   if($('login-button').disabled)return;
+   const value=$('password').value.trim();
+   if(value)load(value);
+ });
+ $('refresh').addEventListener('click',()=>load());
+ $('logout').addEventListener('click',()=>{
+   ++requestNumber;activeKey=null;remember(null);
+   history.replaceState(null,'',location.pathname+location.search);
+   $('password').value='';showLogin('');$('password').focus();
+ });
  window.addEventListener('hashchange',()=>{
-   current=null;$('content').hidden=true;status('Cargando resultados…');load();
+   clearResults();load();
  });
  load();
 })();

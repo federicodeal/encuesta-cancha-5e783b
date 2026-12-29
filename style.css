@@ -71,3 +71,8 @@ footer{text-align:center;color:#657069;font-size:13px;margin-top:20px}
 @media(max-width:350px){h1{font-size:27px}.card{padding:16px 11px}.ratings{gap:5px}.choice.three .option span{font-size:14px}}
 
 .ratings{clear:both}
+
+#login{max-width:440px;margin:12px auto 14px}
+input[type=password]{width:100%;padding:13px 14px;border:1.5px solid #c9d0c7;border-radius:11px;font:inherit;font-size:16px;color:inherit;background:#fff}
+input[type=password]:focus{outline:3px solid #b6d8c5;outline-offset:1px}
+.login-button{width:100%;margin-top:14px}
